@@ -121,107 +121,115 @@
             color: var(--text-muted);
         }
 
-/* Edit Modal Desktop/General Styling */
-#editModal .modal-dialog {
-    margin: 1.75rem auto;
-}
+        /* Edit Modal Desktop/General Styling */
+        #editModal .modal-dialog {
+            margin: 1.75rem auto;
+        }
 
-#editModal .modal-content {
-    height: auto;
-    max-height: 85vh;
-    display: flex;
-    flex-direction: column;
-}
+        #editModal .modal-content {
+            height: auto;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+        }
 
-#editModal form {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    flex: 1 1 auto;
-}
+        #editModal form {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            flex: 1 1 auto;
+        }
 
-#editModal .modal-body {
-    overflow-y: auto !important;
-    flex: 1 1 auto;
-    max-height: calc(85vh - 130px); /* Keeps modal content compact on desktop */
-}
+        #editModal .modal-body {
+            overflow-y: auto !important;
+            flex: 1 1 auto;
+            max-height: calc(85vh - 130px);
+        }
 
-#editModal .modal-header,
-#editModal .modal-footer {
-    flex-shrink: 0;
-    background-color: #f8fafc;
-}
+        #editModal .modal-header,
+        #editModal .modal-footer {
+            flex-shrink: 0;
+            background-color: #f8fafc;
+        }
 
-/* Edit Modal Mobile Styling (Applies ONLY on small screens) */
-@media (max-width: 767.98px) {
-    #editModal .modal-dialog {
-        margin: 0.5rem;
-        max-width: calc(100% - 1rem);
-    }
+        /* Edit Modal Mobile Styling (Applies ONLY on small screens) */
+        @media (max-width: 767.98px) {
+            #editModal .modal-dialog {
+                margin: 0.5rem;
+                max-width: calc(100% - 1rem);
+            }
 
-    #editModal .modal-content {
-        height: calc(100vh - 1rem);
-        max-height: 95vh;
-    }
+            #editModal .modal-content {
+                height: calc(100vh - 1rem);
+                max-height: 95vh;
+            }
 
-    #editModal .modal-body {
-        max-height: none;
-    }
+            #editModal .modal-body {
+                max-height: none;
+            }
 
-    #editModal .modal-footer {
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        justify-content: space-between !important;
-    }
+            #editModal .modal-footer {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                justify-content: space-between !important;
+            }
 
-    #editModal .modal-footer .btn {
-        flex: 1;
-        min-width: 100px;
-    }
-}
+            #editModal .modal-footer .btn {
+                flex: 1;
+                min-width: 100px;
+            }
+        }
 
         /* Card header wrap fixes for mobile */
-.audrey-group-card .card-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    word-break: break-word;
-    overflow-wrap: anywhere;
-}
+        .audrey-group-card .card-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
 
-.audrey-group-card .card-header .audrey-ref-title {
-    flex: 1 1 auto;
-    min-width: 0; /* Prevents flex items from overflowing parent container */
-    word-break: break-word;
-    overflow-wrap: anywhere;
-}
+        .audrey-group-card .card-header .audrey-ref-title {
+            flex: 1 1 auto;
+            min-width: 0;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
 
-.audrey-group-card .card-header .total-entries-badge {
-    flex-shrink: 0;
-    white-space: nowrap;
-}
+        .audrey-group-card .card-header .total-entries-badge {
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
 
-@media (max-width: 767.98px) {
-    .audrey-group-card .card-header {
-        flex-direction: column;
-        align-items: flex-start !important;
-    }
+        @media (max-width: 767.98px) {
+            .audrey-group-card .card-header {
+                flex-direction: column;
+                align-items: flex-start !important;
+            }
 
-    .audrey-group-card .card-header .total-entries-badge {
-        align-self: flex-start;
-        margin-top: 0.25rem;
-    }
-}
+            .audrey-group-card .card-header .total-entries-badge {
+                align-self: flex-start;
+                margin-top: 0.25rem;
+            }
+        }
 
-/* --- FIX TABLE DROPDOWN OVERFLOW CLIP --- */
+               /* Desktop: keep dropdowns unclipped */
         .table-responsive {
-            overflow: visible !important; /* Allows dropdowns to drop outside the table wrapper */
+            overflow: visible !important;
         }
         
-        .audrey-group-card {
-            overflow: visible !important; /* Prevents card container from cutting off dropdowns */
+        /* Mobile (phones & small tablets): prevent table from overlapping the card */
+        @media (max-width: 767.98px) {
+            .table-responsive {
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch;
+            }
+        
+            .audrey-group-card {
+                overflow: hidden !important;
+            }
         }
     </style>
 </head>
@@ -256,7 +264,6 @@
                     </h3>
                     <p class="text-muted small mb-0">List of recorded ADL Implementation</p>
                 </div>
-                <!-- Button to trigger Reminder Modal -->
                 <div>
                     <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#reminderModal">
                         <i class="bi bi-info-circle-fill me-1"></i> Read this first!
@@ -320,12 +327,7 @@
                             <label class="small text-muted mb-0">entries</label>
                         </div>
 
-
-
-
-
-
-                       <!-- Progress Status Filter Dropdown with "NEW" Graphic Badge -->
+                        <!-- Progress Status Filter Dropdown with "NEW" Graphic Badge -->
                         <div class="w-100 w-md-auto" id="statusFilterContainer" style="max-width: 220px; display: none;">
                             <div class="d-flex justify-content-between align-items-center mb-1">
                                 <span class="badge bg-danger text-white fw-bold px-1.5 py-0.5 shadow-sm" style="font-size: 0.80rem; letter-spacing: 0.5px; animation: pulseBadge 2s infinite;">
@@ -347,9 +349,6 @@
                             </select>
                         </div>
 
-
-
-
                         <div class="w-100 w-md-auto" style="max-width: 260px;">
                             <div class="input-group input-group-sm">
                                 <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
@@ -369,28 +368,27 @@
                         }
                     ?>
 
-               <div id="groupedTransactionsContainer">
-    <?php if (!empty($grouped_transactions)): ?>
-        <?php foreach ($grouped_transactions as $audrey_ref => $group_rows): ?>
-            <!-- Audrey Reference Group Container Card -->
-            <div class="card border mb-4 shadow-sm audrey-group-card" data-group-text="<?= strtolower(html_escape($audrey_ref)); ?>">
-                <div class="card-header py-2 px-3 text-white" style="background-color: #1e3a8a;">
-                    <span class="fw-bold audrey-ref-title" style="font-size: 0.65rem;">
-                        <i class="bi bi-tag-fill me-2"></i> Audrey Reference No: <?= html_escape($audrey_ref); ?>
-                    </span>
-                    <span style="font-size: 0.55rem;" class="badge bg-white text-dark fw-semibold total-entries-badge">
-                        Total Entries: <?= count($group_rows); ?>
-                    </span>
-                </div>
-                <div class="card-body p-0">
+                    <div id="groupedTransactionsContainer">
+                        <?php if (!empty($grouped_transactions)): ?>
+                            <?php foreach ($grouped_transactions as $audrey_ref => $group_rows): ?>
+                                <div class="card border mb-4 shadow-sm audrey-group-card" data-group-text="<?= strtolower(html_escape($audrey_ref)); ?>">
+                                    <div class="card-header py-2 px-3 text-white" style="background-color: #1e3a8a;">
+                                        <span class="fw-bold audrey-ref-title" style="font-size: 0.65rem;">
+                                            <i class="bi bi-tag-fill me-2"></i> Audrey Reference No: <?= html_escape($audrey_ref); ?>
+                                        </span>
+                                        <span style="font-size: 0.55rem;" class="badge bg-white text-dark fw-semibold total-entries-badge">
+                                            Total Entries: <?= count($group_rows); ?>
+                                        </span>
+                                    </div>
+                                    <div class="card-body p-0">
                                         <div class="table-responsive">
                                             <table class="table table-hover align-middle mb-0 w-100">
                                                 <thead class="table-light text-uppercase fs-7 text-muted border-bottom">
                                                     <tr>
-                                                    <th class="py-3 ps-3" style="width: 32%;">Transaction Details</th>
-                                                    <th class="py-3" style="width: 28%;">Location & Stakeholders</th>
-                                                    <th class="py-3" style="width: 28%;">Progress Pipeline</th>
-                                                    <th class="py-3 text-center" style="width: 12%;">Actions</th>
+                                                        <th class="py-3 ps-3" style="width: 34%;">Transaction Details</th>
+                                                        <th class="py-3" style="width: 26%;">Location & Stakeholders</th>
+                                                        <th class="py-3" style="width: 28%;">Progress Pipeline</th>
+                                                        <th class="py-3 text-center" style="width: 12%;">Actions</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -413,7 +411,6 @@
 
                                                             $is_fully_complete = ($c1 && $c2 && $c3 && $c4 && $c5 && $c6 && $c7 && $c8 && $c9 && $c10);
 
-                                                            // Determine the last green checkmark in sequence (c10 down to c1)
                                                             $last_green = '';
                                                             $flags = [$c1, $c2, $c3, $c4, $c5, $c6, $c7, $c8, $c9, $c10];
                                                             $keys  = ['coordinated', 'appraisal_sub', 'appraisal_app', 'ppes', 'oriented', 'gsis', 'implemented', 'finished', 'funded', 'payout'];
@@ -425,6 +422,23 @@
                                                                 }
                                                             }
 
+                                                            $transact_files = $bene_counts_by_file[$row['adl_transact_id']] ?? [];
+                                                            $total_fisherfolk = 0;
+                                                            $total_farmers = 0;
+                                                            foreach ($transact_files as $f_item) {
+                                                              $transact_counts  = $bene_counts_by_file[$row['adl_transact_id']] ?? [];
+                                                                $total_fisherfolk = intval($transact_counts['fisherfolk_count'] ?? 0);
+                                                                $total_farmers    = intval($transact_counts['farmer_count'] ?? 0);
+                                                            }
+
+                                                            $target_raw = (string) ($row['target'] ?? '');
+                                                            $target_formatted = number_format((float) ($row['target'] ?? 0));
+
+                                                            $final_target_int = intval($row['completed_employment_benefs'] ?? 0);
+                                                            $Finaltarget_raw = (string) ($row['completed_employment_benefs'] ?? '');
+                                                            $Finaltarget_formatted = number_format((float) ($row['completed_employment_benefs'] ?? 0));
+                                                            $final_target_na = ($final_target_int === 0) ? 'na' : '';
+                                                                                                                
                                                             $search_blob = strtolower(
                                                                 $audrey_ref . ' ' . 
                                                                 $row['adl_no'] . ' ' . 
@@ -432,7 +446,10 @@
                                                                 ($row['implementation_area_name'] ?? '') . ' ' . 
                                                                 ($row['implementation_province_name'] ?? '') . ' ' . 
                                                                 ($row['implementation_proponent_name'] ?? '') . ' ' . 
-                                                                ($row['implementation_sponsor'] ?? '')
+                                                                ($row['implementation_sponsor'] ?? '') . ' ' .
+                                                                'target ' . $target_raw . ' ' . $target_formatted . ' ' .
+                                                                'final target ' . $Finaltarget_raw . ' ' . $Finaltarget_formatted . ' ' . $final_target_na . ' ' .
+                                                                'fisherfolk ' . $total_fisherfolk . ' farmer ' . $total_farmers
                                                             );
                                                         ?>
                                                         <tr class="transaction-card-row" 
@@ -453,17 +470,20 @@
                                                                         <?php endif; ?>
                                                                     </div>
                                                                     <span class="text-muted small mb-1 font-monospace" style="font-size: 0.65rem;">System Ref: <?= html_escape($row['implementation_reference_no']); ?></span>
-                                                                    <span class="text-secondary small mb-1" style="font-size: 0.65rem;"><i class="bi bi-calendar3 me-1"></i>Encoded: <?= html_escape($row['encoded_date'] ?? 'N/A'); ?> | <i class="bi bi-people me-1 text-primary"></i>Target: <?= number_format($row['target']); ?> | <i class="bi bi-clock-history me-1 text-secondary"></i>Days: <?= html_escape($row['no_of_days']); ?></span>
-                                                                    
-                                
+                                                                    <span class="text-secondary small mb-1" style="font-size: 0.65rem;">
+                                                                        <i class="bi bi-calendar3 me-1"></i>Encoded: <?= html_escape($row['encoded_date'] ?? 'N/A'); ?> | 
+                                                                        <i class="bi bi-people me-1 text-primary"></i>Target: <?= number_format($row['target']); ?> | 
+                                                                       <i class="bi bi-people-fill me-1 text-success"></i>Final Target: <strong><?= (intval($row['completed_employment_benefs'] ?? 0) === 0) ? 'NA' : number_format(intval($row['completed_employment_benefs'])); ?></strong> |
+                                                                        <i class="bi bi-clock-history me-1 text-secondary"></i>Days: <?= html_escape($row['no_of_days']); ?>
+                                                                    </span>
 
-                                                                    <!-- TUPAD Target Count Match Label -->
+                                                                    <!-- TUPAD Target Count Match & Fisherfolk / Farmers Count -->
                                                                     <?php 
                                                                         $target_val = intval($row['target'] ?? 0);
                                                                         $tupad_count = intval($row['tupad_list_count'] ?? 0);
                                                                         $is_matched = ($target_val === $tupad_count);
                                                                     ?>
-                                                                    <div class="mt-1">
+                                                                    <div class="d-flex flex-wrap align-items-center gap-1 mt-1">
                                                                         <?php if ($is_matched): ?>
                                                                             <span style="font-size: 0.55rem;" class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-2 py-1" title="TUPAD benefs list count matches target">
                                                                                 <i class="bi bi-check-circle-fill me-1"></i> List Matched (<?= number_format($tupad_count); ?>/<?= number_format($target_val); ?>)
@@ -473,17 +493,24 @@
                                                                                 <i class="bi bi-exclamation-triangle-fill me-1"></i> List Mismatch (<?= number_format($tupad_count); ?>/<?= number_format($target_val); ?>)
                                                                             </span>
                                                                         <?php endif; ?>
+
+                                                                        <span style="font-size: 0.65rem;" class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-2 py-1">
+                                                                            Fisherfolk: <?= number_format($total_fisherfolk); ?>
+                                                                        </span>
+                                                                        <span style="font-size: 0.65rem;" class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-2 py-1">
+                                                                            Farmers: <?= number_format($total_farmers); ?>
+                                                                        </span>
                                                                     </div>
                                                                 </div>
                                                             </td>
 
                                                             <td>
                                                                 <div class="d-flex flex-column">
-                                                                    <span class="fw-semibold text-dark mb-0"  style="font-size: 0.65rem;">
+                                                                    <span class="fw-semibold text-dark mb-0" style="font-size: 0.65rem;">
                                                                         <i class="bi bi-geo-alt text-danger me-1"></i><?= html_escape($row['implementation_area_name'] ?? 'N/A'); ?>, <?= html_escape($row['implementation_province_name'] ?? 'N/A'); ?>
                                                                     </span>
                                                                     <span style="font-size: 0.65rem;" class="text-muted small"><strong>Proponent:</strong> <?= html_escape($row['implementation_proponent_name'] ?? 'N/A'); ?> | <strong>Sponsor:</strong> <?= html_escape($row['implementation_sponsor'] ?: 'None'); ?></span>
-                                                                    <span style="font-size: 0.65rem;" class="text-muted small"><strong>Subsidy Cost:</strong> <?= !empty($row['subsidy_cost']) ? html_escape(number_format($row['subsidy_cost'], 2)) : 'None'; ?> | <strong>Admin Cost:</strong> <?= !empty($row['admin_cost']) ? html_escape(number_format($row['admin_cost'], 2)) : 'None'; ?> </span>
+                                                                    <span style="font-size: 0.65rem;" class="text-muted small"><strong>Subsidy Cost:</strong> <?= !empty($row['subsidy_cost']) ? html_escape(number_format($row['subsidy_cost'], 2)) : 'None'; ?> | <strong>Admin Cost:</strong> <?= !empty($row['admin_cost']) ? html_escape(number_format($row['admin_cost'], 2)) : 'None'; ?></span>
                                                                     <span style="font-size: 0.65rem;" class="text-muted small"><strong>Remarks:</strong> <?= html_escape($row['remarks'] ?: 'None'); ?></span>
                                                                 </div>
                                                             </td>
@@ -524,27 +551,26 @@
                                                             </td>
 
                                                             <td class="text-center">
-    <div class="dropdown">
-        <!-- Added data-bs-boundary="viewport" below -->
-        <button class="btn btn-light btn-sm border dropdown-toggle px-2 py-1" type="button" data-bs-toggle="dropdown" data-bs-boundary="viewport" aria-expanded="false">
-            Actions
-        </button>
-        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
-            <?php if (isset($user_assigned_prov) && $user_assigned_prov === $row['implementation_province']): ?>
-                <li>
-                    <button type="button" class="dropdown-item edit-btn py-2" data-id="<?= html_escape($row['adl_transact_id']); ?>">
-                        <i class="bi bi-pencil-square text-primary me-2"></i> Update Record
-                    </button>
-                </li>
-            <?php endif; ?>
-            <li>
-                <a href="<?= site_url('adl/view_pdf/' . html_escape($row['adl_transact_id'])); ?>" target="_blank" class="dropdown-item py-2">
-                    <i class="bi bi-file-earmark-pdf text-danger me-2"></i> View PDF Details
-                </a>
-            </li>
-        </ul>
-    </div>
-</td>
+                                                                <div class="dropdown">
+                                                                    <button class="btn btn-light btn-sm border dropdown-toggle px-2 py-1" type="button" data-bs-toggle="dropdown" data-bs-boundary="viewport" aria-expanded="false">
+                                                                        Actions
+                                                                    </button>
+                                                                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                                                                        <?php if (isset($user_assigned_prov) && $user_assigned_prov === $row['implementation_province']): ?>
+                                                                            <li>
+                                                                                <button type="button" class="dropdown-item edit-btn py-2" data-id="<?= html_escape($row['adl_transact_id']); ?>">
+                                                                                    <i class="bi bi-pencil-square text-primary me-2"></i> Update Record
+                                                                                </button>
+                                                                            </li>
+                                                                        <?php endif; ?>
+                                                                        <li>
+                                                                            <a href="<?= site_url('adl/view_pdf/' . html_escape($row['adl_transact_id'])); ?>" target="_blank" class="dropdown-item py-2">
+                                                                                <i class="bi bi-file-earmark-pdf text-danger me-2"></i> View PDF Details
+                                                                            </a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </td>
                                                         </tr>
                                                     <?php endforeach; ?>
                                                 </tbody>
@@ -562,9 +588,7 @@
                     <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-4 gap-3">
                         <div class="small text-muted" id="paginationInfo">Showing 0 to 0 of 0 entries</div>
                         <nav>
-                            <ul class="pagination pagination-sm mb-0" id="customPaginationNav">
-                                <!-- Dynamic Pagination Links -->
-                            </ul>
+                            <ul class="pagination pagination-sm mb-0" id="customPaginationNav"></ul>
                         </nav>
                     </div>
 
@@ -712,7 +736,7 @@
                                         </div>
                                         <div class="col-md-3">
                                             <label class="form-label fw-semibold small">Reference No.</label>
-                                             <input type="text" id="edit_audrey_reference_no" name="audrey_reference_no" class="form-control" readonly title="Cannot be edited">
+                                            <input type="text" id="edit_audrey_reference_no" name="audrey_reference_no" class="form-control" readonly title="Cannot be edited">
                                             <input type="hidden" id="edit_implementation_reference_no" name="implementation_reference_no" class="form-control" readonly title="Cannot be edited">
                                         </div>
                                         <div class="col-md-2">
@@ -727,13 +751,6 @@
                                             <label class="form-label fw-semibold small">Target</label>
                                             <input type="text" id="target" name="target" class="form-control" placeholder="0" required>
                                         </div>
-                                        <!--
-                                        <div class="col-md-2">
-                                            <label class="form-label fw-semibold small">Reformulated Target</label>
-                                            <input type="text" id="edit_reformulated_target" name="reformulated_target" class="form-control" placeholder="0">
-                                        </div>
-                        -->
-
 
                                         <div class="col-md-3">
                                             <label class="form-label fw-semibold small">Fund Source</label>
@@ -893,7 +910,7 @@
                                 <!-- TAB 3: ORIENTATION & GSIS -->
                                 <div class="tab-pane fade" id="edit-orientation-pane" role="tabpanel">
                                     <div class="row g-3">
-                                         <div class="col-md-4">
+                                        <div class="col-md-4">
                                             <label class="form-label fw-semibold small">Orientation Date</label>
                                             <input type="text" id="edit_orientation_date" name="orientation_date" class="form-control" placeholder="Date Orientation" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'">
                                         </div>
@@ -905,7 +922,7 @@
                                             <label class="form-label fw-semibold small">Employment Period</label>
                                             <input type="text" id="edit_orientation_employment_period" name="orientation_employment_period" class="form-control" placeholder="Employment Period">
                                         </div>               
-                                         <div class="col-md-4">
+                                        <div class="col-md-4">
                                             <label class="form-label fw-semibold small">GSIS Enrollment Date</label>
                                             <input type="text" id="edit_gsis_enrollment_date" name="gsis_enrollment_date" class="form-control" placeholder="GSIS Enrollment Date" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'">
                                         </div>
@@ -1024,7 +1041,7 @@
                                         </div>
                                         <div class="col-md-4">
                                             <label class="form-label fw-semibold small">Service Cost</label>
-                                            <input type="text" id="edit_payout_service_cost" name="payout_service_cost" class="form-control" placeholder="0.00" readonly title="Fomula: Count(Payrolled Benefs)*Payout Method Rate(Service Cost Rate Table)">
+                                            <input type="text" id="edit_payout_service_cost" name="payout_service_cost" class="form-control" placeholder="0.00" readonly title="Formula: Count(Payrolled Benefs)*Payout Method Rate(Service Cost Rate Table)">
                                         </div>
                                     </div>
                                 </div>
@@ -1033,7 +1050,6 @@
                         </div>
 
                         <div class="modal-footer bg-light">
-
                             <button type="button" class="btn btn-link text-decoration-none text-primary p-0 fw-semibold" data-bs-toggle="modal" data-bs-target="#backoutsGuideModal">
                                 <i class="bi bi-question-circle-fill me-1"></i> Backouts?
                             </button>
@@ -1058,7 +1074,7 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body p-4">
-                        <p class="mb-0 text-dark">Using this feature will make the report inaccurate. You must upload the actual beneficiaries list in the uploading page[cite: 1].</p>
+                        <p class="mb-0 text-dark">Using this feature will make the report inaccurate. You must upload the actual beneficiaries list in the uploading page.</p>
                     </div>
                     <div class="modal-footer bg-light">
                         <button type="button" class="btn btn-secondary btn-sm px-3" data-bs-dismiss="modal">Cancel</button>
@@ -1076,9 +1092,8 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
- <script>
+    <script>
     $(document).ready(function () {
-        // CLIENT-SIDE SEARCH, STATUS FILTER, AND PAGINATION FOR GROUPED CARDS
         let currentPage = 1;
         let itemsPerPage = parseInt($('#itemsPerPageSelect').val()) || 10;
 
@@ -1089,7 +1104,6 @@
             let visibleCards = [];
             let totalRowsCount = 0;
 
-            // 1. Filter cards based on search input and status filter ("last green" check)
             $cards.each(function() {
                 const $card = $(this);
                 let matchedInCard = false;
@@ -1100,10 +1114,7 @@
                     const content = $row.data('search-content') || '';
                     const lastGreen = $row.data('last-green') || '';
                     
-                    // Check search match
                     const matchesSearch = content.includes(searchTerm);
-
-                    // Check progress status filter match ("last green" requirement)
                     let matchesStatus = true;
                     if (selectedStatus) {
                         matchesStatus = (lastGreen === selectedStatus);
@@ -1125,7 +1136,6 @@
                 }
             });
 
-            // Toggle Progress Status Filter visibility based on whether data exists in the table
             if (totalRowsCount > 0) {
                 $('#statusFilterContainer').show();
             } else {
@@ -1140,7 +1150,6 @@
             const startIndex = (currentPage - 1) * itemsPerPage;
             const endIndex = startIndex + itemsPerPage;
 
-            // 2. Hide/Show cards based on current page slice
             visibleCards.forEach(function($card, index) {
                 if (index >= startIndex && index < endIndex) {
                     $card.show();
@@ -1149,7 +1158,6 @@
                 }
             });
 
-            // 3. Update footer info text
             if (totalVisible === 0) {
                 $('#paginationInfo').text('Showing 0 to 0 of 0 entries');
                 $('#customPaginationNav').html('');
@@ -1158,7 +1166,6 @@
                 const displayEnd = Math.min(endIndex, totalVisible);
                 $('#paginationInfo').text(`Showing ${displayStart} to ${displayEnd} of ${totalVisible} entries`);
 
-                // 4. Build custom pagination buttons
                 let paginationHtml = '';
                 
                 paginationHtml += `<li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
@@ -1188,7 +1195,6 @@
             updateCardPagination();
         });
 
-        // Trigger filter update when dropdown changes
         $('#progressStatusFilter').on('change', function() {
             currentPage = 1;
             updateCardPagination();
@@ -1209,30 +1215,25 @@
             }
         });
 
-        // Run initial card pagination setup on load
         updateCardPagination();
 
-        // Prevent Multiple Form Submissions for Edit Transaction Modal
         $('#editTransactionForm').on('submit', function (e) {
-            e.preventDefault(); // Temporarily stop standard submission
+            e.preventDefault();
 
             const $form = $(this);
             const $submitBtn = $('#updateTransactionBtn');
 
-            // Check HTML5 form validation validity
             if ($form[0].checkValidity() === false) {
                 $form[0].reportValidity();
                 return;
             }
 
-            // Disable button and swap text for a loading spinner
             $submitBtn.prop('disabled', true);
             $submitBtn.html(`
                 <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
                 Saving Changes...
             `);
 
-            // Small delay to ensure visual feedback renders before submission
             setTimeout(function() {
                 $form.get(0).submit();
             }, 200);
@@ -1268,7 +1269,6 @@
         let overrideGsisAmount = false;
         let overrideCompletedAmount = false; 
 
-        // OVERRIDE BUTTON HANDLERS
         $('#btn_override_ppes_count').on('click', function() {
             overridePpesCount = !overridePpesCount;
             const $input = $('#edit_ppes_count');
@@ -1341,7 +1341,6 @@
             }
         });
 
-        // Toggle override for Payroll Amount: keeps the current typed value when turned off (does not recalculate)
         $('#btn_override_completed_amount').on('click', function() {
             overrideCompletedAmount = !overrideCompletedAmount;
             const $input = $('#edit_completed_employment_amount');
@@ -1587,7 +1586,6 @@
                         });
 
                         $('#edit_implementation_province').val(d.implementation_province);
-                        
                         loadModalMunicipalities(d.implementation_province, d.implementation_area, d.implementation_brgy);
 
                         $('#edit_implementation_district').val(d.implementation_district).trigger('change');
@@ -1664,7 +1662,6 @@
             });
         });
 
-        // WAGE AND PAYROLL AMOUNT CALCULATION LOGIC
         function calculateAmounts() {
             if (overrideCompletedAmount) return;
 
@@ -1803,7 +1800,7 @@
         const currentInputSubsidy = parseFloat($('#edit_subsidy_cost').val().replace(/,/g, '')) || 0;
         const $noticeContainer = $('#editSubsidyNoticeContainer');
         const $noticeText = $('#editSubsidyNoticeText');
-        const $subsidyInput =$('#edit_subsidy_cost');
+        const $subsidyInput = $('#edit_subsidy_cost');
 
         if (!adlNo || !transactId) {
             $noticeContainer.hide();
@@ -1843,15 +1840,16 @@
         e.preventDefault();
     });
 
-    // Automatically append a modern 'Auto' badge to all read-only inputs
     function applyAutoBadges() {
         $('.readonly-field-wrapper').each(function() {
-            const $wrapper =$(this);
-            const $input = $wrapper.find('input');$wrapper.before($input);$wrapper.remove();
+            const $wrapper = $(this);
+            const $input = $wrapper.find('input');
+            $wrapper.before($input);
+            $wrapper.remove();
         });
 
         $('input[readonly]').filter(function() {
-            const $input =$(this);
+            const $input = $(this);
             const labelText = $input.closest('.form-group, .mb-3, div')
                                     .find('label')
                                     .text()
@@ -1873,22 +1871,23 @@
             
             return true;
         }).each(function () {
-            const $input =$(this);
+            const $input = $(this);
             
-            if (!$input.parent().hasClass('readonly-field-wrapper')) {$input.wrap('<div class="readonly-field-wrapper"></div>');
+            if (!$input.parent().hasClass('readonly-field-wrapper')) {
+                $input.wrap('<div class="readonly-field-wrapper"></div>');
                 $input.after('<span class="auto-field-badge">Auto</span>');
             }
         });
 
         $('input:not([readonly])').each(function () {
-            const $input =$(this);
+            const $input = $(this);
             if ($input.parent().hasClass('readonly-field-wrapper')) {
-                $input.siblings('.auto-field-badge').remove();$input.unwrap();
+                $input.siblings('.auto-field-badge').remove();
+                $input.unwrap();
             }
         });
     }
 
-    // Run on page load
     applyAutoBadges();
 
     $(document).on('click', 'button[id^="btn_override_"]', function() {
@@ -1928,7 +1927,9 @@
             guideModal.hide();
         }
     }
-  </script>
+    </script>
 </body>
 
 </html>
+
+

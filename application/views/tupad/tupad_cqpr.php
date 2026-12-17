@@ -110,7 +110,7 @@
                 <div class="d-flex align-items-center">
                     <i class="bi bi-info-circle-fill text-primary fs-5 me-2"></i>
                     <div class="small">
-                        <strong>Reminder:</strong> Start Date and End Date filters are based on the <strong>Payout Date</strong> field found in the <strong>Payment and Payout Tab</strong>. All ADL Implementation without uploaded benefs list will not be displayed here.
+                       <strong>Start</strong> and <strong>End</strong> Date filters use the <strong>Payout Date</strong> (from the Payment and Payout tab). Beneficiary counts reflect actual Payrolled Beneficiaries, and Amount Issued is calculated as Total Salaries + PPE + GSIS + Service Cost. ADL implementations without an uploaded beneficiary list are not displayed.
                     </div>
                 </div>
             </div>

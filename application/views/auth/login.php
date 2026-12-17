@@ -479,6 +479,22 @@
                         </a>
                     </div>
 
+                             <!-- Item 3 -->
+                    <div class="col-12 resource-item">
+                        <a href="https://docs.google.com/spreadsheets/d/1F-6G1ZQOKLiqC7_ii8CgU27UvbuQgiQ2y-kT1i-62ng/edit?gid=0#gid=0" target="_blank" class="resource-card-item py-2 px-3 text-decoration-none d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-success bg-opacity-10 p-2 rounded-2 text-success me-2 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                                    <i class="bi bi-file-earmark-spreadsheet fs-5"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold text-dark resource-card-title">2026 Consolidated Beneficiaries</div>
+                                    <p class="mb-0 text-muted resource-card-desc">Heto po yung sheet kung saan makikita lahat ng TUPAD beneficiaries for the year 2026</p>
+                                </div>
+                            </div>
+                            <div class="text-muted ms-2"><i class="bi bi-chevron-right small"></i></div>
+                        </a>
+                    </div>
+
                     <!-- Item 4 -->
                     <div class="col-12 resource-item">
                         <a href="https://docs.google.com/spreadsheets/d/1eNmQ2AYxFAUq3T2Cq-pXA6xJxEjReyoH6pF24m9_R0U/edit?gid=0#gid=0" target="_blank" class="resource-card-item py-2 px-3 text-decoration-none d-flex align-items-center justify-content-between">

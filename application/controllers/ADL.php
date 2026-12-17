@@ -323,6 +323,11 @@ public function get_generated_reference_no() {
         }
     }
 
+
+
+
+
+    
     /**
      * Transaction Report List View
      * Loads implementation transaction listings based on applied parameter filters and assigns regional user rights.
@@ -338,6 +343,7 @@ public function get_generated_reference_no() {
         $data['provinces'] = $this->ADL_Model->get_provinces();
         $data['proponents'] = $this->ADL_Model->get_proponents(); 
         $data['districts'] = $this->ADL_Model->get_districts();    
+        $data['bene_counts_by_file'] = $this->ADL_Model->get_bene_type_counts_per_file($province, $area, $proponent, $district);
         
         $data['transactions'] = $this->ADL_Model->get_filtered_transactions($province, $area, $proponent, $district);
         
@@ -358,6 +364,15 @@ public function get_generated_reference_no() {
 
         $this->load->view('tupad/ADL_Imp_List', $data);
     }
+
+
+
+
+
+
+
+
+
 
     /**
      * Check Duplicate ADL (AJAX)

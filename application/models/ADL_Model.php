@@ -502,10 +502,52 @@ public function get_remaining_subsidy_by_adl_except($adl_no, $exclude_transact_i
 }
 
 
+public function get_bene_type_counts_per_file($province = null, $area = null, $proponent = null, $district = null)
+{
+    if (empty($province)) {
+        return [];
+    }
 
+    $this->db->select("
+        t.adl_transact_id,
+        COALESCE(SUM(CASE WHEN l.tupad_type = 9 THEN 1 ELSE 0 END), 0) AS fisherfolk_count,
+        COALESCE(SUM(CASE WHEN l.tupad_type = 7 THEN 1 ELSE 0 END), 0) AS farmer_count
+    ", false);
 
+    $this->db->from('adl_transactions t');
+    $this->db->join('tbl_tupad_list l', 'l.reference_no = t.implementation_reference_no', 'inner');
 
+    $this->db->where('t.implementation_province', $province);
 
+    if (!empty($area)) {
+        $this->db->where('t.implementation_area', $area);
+    }
+    if (!empty($proponent)) {
+        $this->db->where('t.implementation_proponent', $proponent);
+    }
+    if (!empty($district)) {
+        $this->db->where('t.implementation_district', $district);
+    }
+
+    $this->db->group_by('t.adl_transact_id');
+
+    $query = $this->db->get();
+    if ($query === false) {
+        return [];
+    }
+
+    $rows = $query->result_array();
+
+    $grouped_by_transact = [];
+    foreach ($rows as $r) {
+        $grouped_by_transact[$r['adl_transact_id']] = [
+            'fisherfolk_count' => (int) $r['fisherfolk_count'],
+            'farmer_count'     => (int) $r['farmer_count'],
+        ];
+    }
+
+    return $grouped_by_transact;
+}
 
 
 
